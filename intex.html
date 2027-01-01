@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>جلسة يوم الجمعة | الشيخ خالد الغباشي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080705;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.background {
+    position: fixed;
+    inset: -10%;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 20% 30%, #795300, transparent 40%),
+        radial-gradient(ellipse at 80% 70%, #503600, transparent 40%),
+        #080705;
+    animation: move 9s infinite alternate;
+}
+
+@keyframes move {
+    from {
+        transform: scale(1);
+        filter: brightness(.7);
+    }
+    to {
+        transform: scale(1.1);
+        filter: brightness(1.4);
+    }
+}
+
+.ornament {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(229,185,67,.3);
+    border-radius: 50%;
+    z-index: -1;
+    animation: rotate 25s linear infinite;
+    pointer-events: none;
+}
+
+.ornament.one {
+    top: -160px;
+    right: -120px;
+}
+
+.ornament.two {
+    bottom: -160px;
+    left: -120px;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    animation: appear .6s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الصفحة الرئيسية */
+
+#home {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    width: 100%;
+    min-height: 100vh;
+}
+
+#home.active {
+    display: flex;
+}
+
+.hero {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.symbol {
+    color: gold;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(50px, 9vw, 105px);
+    background: linear-gradient(
+        90deg,
+        #987000,
+        #fff0a0,
+        #d49b00,
+        #fff0a0,
+        #987000
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 300%;
+    }
+}
+
+.sheikh-name {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(25px, 4vw, 38px);
+    color: #fff0c0;
+    margin-top: 10px;
+}
+
+.divider {
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, gold, transparent);
+    margin: 30px auto;
+}
+
+.description {
+    color: #c9b982;
+    margin-bottom: 35px;
+}
+
+.start-btn {
+    display: inline-block;
+    padding: 14px 55px;
+    border-radius: 50px;
+    border: 1px solid #ffe28a;
+    background: linear-gradient(135deg, #8b6200, #ffdc64, #a97800);
+    color: #171000;
+    font-size: 21px;
+    font-weight: 900;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 25px rgba(255,196,0,.35);
+}
+
+.start-btn:hover {
+    transform: translateY(-5px) scale(1.07);
+    box-shadow: 0 0 45px rgba(255,196,0,.7);
+}
+
+/* الصفحة الثانية */
+
+header {
+    text-align: center;
+    padding: 55px 15px 20px;
+}
+
+header h1 {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(40px, 7vw, 65px);
+    color: #f5d477;
+}
+
+header p {
+    color: #c9aa54;
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 24px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* البطاقات */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg, #17130a, #080808);
+    border: 1px solid #a77b16;
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: .4s;
+    box-shadow: 0 0 15px rgba(218,165,32,.1);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: gold;
+    box-shadow: 0 0 30px rgba(255,200,0,.3);
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 35px;
+    color: #e6b83e;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 30px;
+    background: linear-gradient(135deg, #987000, #ffe18a);
+    color: #151000;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px gold;
+    transform: scale(1.05);
+}
+
+/* تفاصيل الأقسام */
+
+.details {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid #987000;
+    border-radius: 20px;
+    background: rgba(20,16,5,.9);
+}
+
+.details h2 {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 38px;
+    color: gold;
+    margin-bottom: 20px;
+}
+
+.details p {
+    color: #ddd;
+    line-height: 2.3;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: gold;
+    text-decoration: none;
+}
+
+.back-home {
+    display: block;
+    margin: 30px auto;
+    padding: 10px 25px;
+    border: 1px solid gold;
+    background: transparent;
+    color: gold;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+}
+
+footer {
+    text-align: center;
+    color: #88713b;
+    padding: 30px;
+}
+
+@media (max-width: 850px) {
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .details {
+        margin: 25px 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="ornament one"></div>
+<div class="ornament two"></div>
+
+<!-- الصفحة الرئيسية -->
+
+<main id="home" class="screen active">
+
+    <div class="hero">
+
+        <div class="symbol">۞ ✦ ۞</div>
+
+        <h1 class="main-title">
+            جلسة يوم الجمعة
+        </h1>
+
+        <h2 class="sheikh-name">
+            للشيخ خالد الغباشي
+        </h2>
+
+        <div class="divider"></div>
+
+        <p class="description">
+            أهلاً وسهلاً بكم في رحاب العلم والإيمان
+        </p>
+
+        <button class="start-btn" onclick="showPage('sections')">
+            ابدأ الآن ✦
+        </button>
+
+    </div>
+
+</main>
+
+<!-- الصفحة الثانية -->
+
+<main id="sections" class="screen">
+
+    <header>
+
+        <h1>جلسة يوم الجمعة</h1>
+        <p>للشيخ خالد الغباشي</p>
+
+        <div class="subtitle">
+            اختر القسم الذي تريد زيارته
+        </div>
+
+    </header>
+
+    <!-- البطاقات -->
+
+    <section class="cards">
+
+        <div class="card">
+
+            <div class="icon">🕒</div>
+
+            <h2>المعاد</h2>
+
+            <p>
+                تعرف على موعد جلسة يوم الجمعة
+                ووقت بداية اللقاء.
+            </p>
+
+            <a href="#date" class="btn">اعرف المعاد</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">📍</div>
+
+            <h2>المكان</h2>
+
+            <p>
+                تعرف على مكان انعقاد الجلسة
+                وكيفية الوصول إليه.
+            </p>
+
+            <a href="#place" class="btn">اعرف المكان</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">☪</div>
+
+            <h2>السيرة النبوية</h2>
+
+            <p>
+                تعرف على سيرة رسول الله ﷺ
+                وأهم أحداث حياته المباركة.
+            </p>
+
+            <a href="#seerah" class="btn">اقرأ السيرة</a>
+
+        </div>
+
+    </section>
+
+    <!-- المعاد -->
+
+    <section class="details" id="date">
+
+        <h2>🕒 موعد الجلسة</h2>
+
+        <p>
+            يوم الجمعة
+            <br>
+            بعد صلاة الجمعة مباشرة
+        </p>
+
+        <a href="#sections" class="back">
+            العودة إلى الأقسام ↑
+        </a>
+
+    </section>
+
+    <!-- المكان -->
+
+    <section class="details" id="place">
+
+        <h2>📍 مكان الجلسة</h2>
+
+        <p>
+            شارع الجلاء
+            <br>
+            بجانب ماركت بهنس
+            <br>
+            دمياط
+        </p>
+
+        <a href="#sections" class="back">
+            العودة إلى الأقسام ↑
+        </a>
+
+    </section>
+
+    <!-- السيرة النبوية -->
+
+    <section class="details" id="seerah">
+
+        <h2>☪ السيرة النبوية</h2>
+
+        <p>
+            بفضل الله، انتهينا من دراسة العهد المكي
+            من السيرة النبوية.
+
+            <br><br>
+
+            ونحن الآن في العهد المدني،
+            نكمل معًا أحداث السيرة العطرة
+            ونتعلم من مواقف النبي ﷺ ودروسه.
+
+            <br><br>
+
+            <strong style="color: gold; font-size: 22px;">
+                انتظروا القادم بإذن الله ✨
+            </strong>
+
+            <br><br>
+
+            قال الله تعالى:
+
+            <br>
+
+            ﴿ لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ ﴾
+
+            <br>
+
+            سورة الأحزاب، الآية 21.
+        </p>
+
+        <a href="#sections" class="back">
+            العودة إلى الأقسام ↑
+        </a>
+
+    </section>
+
+    <button class="back-home" onclick="showPage('home')">
+        العودة للصفحة الرئيسية
+    </button>
+
+    <footer>
+        جميع الحقوق محفوظة © 2027
+        <br>
+        جلسة يوم الجمعة | الشيخ خالد الغباشي
+    </footer>
+
+</main>
+
+<script>
+
+function showPage(pageId) {
+
+    document.querySelectorAll('.screen').forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+</script>
+
+</body>
+</html>
